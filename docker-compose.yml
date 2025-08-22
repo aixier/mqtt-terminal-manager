@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mqtt-manager-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - ENVIRONMENT=production
+      - RABBITMQ_HOST=8.130.13.226
+      - RABBITMQ_USERNAME=admin
+      - RABBITMQ_PASSWORD=admin20250110
+      # 监控服务设置 - 可以在启动时覆盖这些值
+      - ENABLE_TOPIC_STATUS_SERVICE=true
+      - ENABLE_ALL_TOPIC_MONITORING=true
+    volumes:
+      - ./backend/logs:/app/logs
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mqtt-manager-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_APP_ENV=production
+      - VITE_MQTT_HOST=8.130.13.226
+      - VITE_MQTT_PORT_PROD=8943
+      - VITE_MQTT_WS_PORT_PROD=8945
+      - VITE_MQTT_PATH=/ws
+      - VITE_MQTT_USERNAME=admin
+      - VITE_MQTT_PASSWORD=admin20250110
+      - VITE_MQTT_USE_WEBSOCKETS=true
+      - VITE_API_URL=/api
+      - VITE_API_BASE_URL=http://localhost:8000
+      - VITE_TASK_STATUS_HOST=http://localhost:8000
+      # 前端显示的监控服务设置状态 - 与后端保持一致
+      - VITE_ENABLE_TOPIC_STATUS_SERVICE=true
+      - VITE_ENABLE_ALL_TOPIC_MONITORING=true
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# 使用Docker命令控制监控服务的示例：
+# 禁用所有监控服务:
+# docker-compose up -d --build -e ENABLE_TOPIC_STATUS_SERVICE=false -e ENABLE_ALL_TOPIC_MONITORING=false
+# 
+# 只启用 Topic 状态监控:
+# docker-compose up -d --build -e ENABLE_TOPIC_STATUS_SERVICE=true -e ENABLE_ALL_TOPIC_MONITORING=false
+#
+# 只启用 全部 Topic 监控:
+# docker-compose up -d --build -e ENABLE_TOPIC_STATUS_SERVICE=false -e ENABLE_ALL_TOPIC_MONITORING=true 

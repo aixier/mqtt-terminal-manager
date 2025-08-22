@@ -1,0 +1,1433 @@
+/* 基础样式 */
+.mqtt-monitor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 15px;
+  overflow: hidden;
+  background-color: #f9f9fa;
+  color: #333;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* URL参数显示区域样式 */
+.url-params-card {
+  margin-bottom: 15px;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.url-params-content {
+  padding: 10px;
+  background-color: #f5f7fa;
+  overflow-x: auto;
+}
+
+.url-params-text {
+  margin: 0;
+  padding: 10px;
+  background-color: #2c3e50;
+  color: #e6e6e6;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.card-header {
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ebeef5;
+  background-color: #f5f7fa;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #303133;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.default-btn, .primary-btn, .success-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.default-btn {
+  background-color: #f4f4f5;
+  color: #606266;
+}
+
+.default-btn:hover {
+  background-color: #e9e9eb;
+}
+
+.primary-btn {
+  background-color: #409eff;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #66b1ff;
+}
+
+.success-btn {
+  background-color: #67c23a;
+  color: white;
+}
+
+.success-btn:hover {
+  background-color: #85ce61;
+}
+
+.small-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+/* API日志卡片样式 */
+.api-logs-card {
+  margin-bottom: 15px;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.api-logs-content {
+  padding: 10px;
+  background-color: #f5f7fa;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.empty-logs {
+  padding: 20px;
+  text-align: center;
+  color: #909399;
+  font-style: italic;
+}
+
+.api-logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.api-log-item {
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 12px;
+  border-left: 3px solid #409eff;
+}
+
+.api-log-error {
+  border-left-color: #f56c6c;
+}
+
+.api-log-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.api-log-time {
+  font-size: 12px;
+  color: #909399;
+}
+
+.api-log-url {
+  font-weight: bold;
+  color: #303133;
+  margin-right: auto;
+}
+
+.api-log-method {
+  background-color: #e1f3ff;
+  color: #409eff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.api-log-status {
+  background-color: #f0f9eb;
+  color: #67c23a;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.status-error {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+.api-log-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.api-log-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.api-log-label {
+  font-weight: bold;
+  color: #606266;
+  font-size: 12px;
+}
+
+.api-log-content {
+  background-color: #f8f8f8;
+  padding: 8px;
+  border-radius: 4px;
+  margin: 0;
+  font-size: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.api-log-error-details {
+  background-color: #fef0f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.api-log-error-details .api-log-label {
+  color: #f56c6c;
+}
+
+/* 客资状态卡片组样式 - 修改以确保终端状态卡片相互独立 */
+.status-cards,
+.task-status-block .status-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* 每个终端状态卡片基础样式 */
+.status-card,
+.task-status-block .status-card {
+  display: flex;
+  flex: 1;
+  min-width: 280px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+/* 使用数据属性选择器确保终端状态卡片样式独立 */
+.status-card[data-terminal-id],
+.task-status-block .status-card[data-terminal-id] {
+  /* 确保每个卡片有自己的边框颜色，基于终端ID计算 */
+  border-left: 4px solid;
+}
+
+/* 各状态专用样式，移除对其他终端的影响 */
+.status-card.status-queued,
+.task-status-block .status-card.status-queued {
+  border-left-color: #e6a23c;
+}
+
+.status-card.status-started,
+.task-status-block .status-card.status-started {
+  border-left-color: #409eff;
+}
+
+.status-card.status-running,
+.task-status-block .status-card.status-running {
+  border-left-color: #409eff;
+}
+
+.status-card.status-completed,
+.task-status-block .status-card.status-completed {
+  border-left-color: #67c23a;
+}
+
+.status-card.status-unknown,
+.task-status-block .status-card.status-unknown {
+  border-left-color: #909399;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 确保状态图标样式针对每个终端独立 */
+.status-card .status-icon,
+.task-status-block .status-card .status-icon {
+  width: 36px;
+  height: 36px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.card-content {
+  flex: 1;
+  min-width: 0; /* 防止内容溢出 */
+}
+
+.card-content h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #303133;
+}
+
+/* 状态值样式 - 确保独立性 */
+.status-card .status-value,
+.task-status-block .status-card .status-value {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* 状态特定的颜色 - 按卡片隔离 */
+.status-card.status-queued .status-value,
+.task-status-block .status-card.status-queued .status-value {
+  color: #e6a23c;
+}
+
+.status-card.status-started .status-value,
+.task-status-block .status-card.status-started .status-value {
+  color: #409eff;
+}
+
+.status-card.status-running .status-value,
+.task-status-block .status-card.status-running .status-value {
+  color: #409eff;
+}
+
+.status-card.status-completed .status-value,
+.task-status-block .status-card.status-completed .status-value {
+  color: #67c23a;
+}
+
+.status-message {
+  font-size: 13px;
+  color: #606266;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.status-time {
+  font-size: 12px;
+  color: #909399;
+}
+
+/* TaskStatusBlock组件专用样式 */
+.task-status-block {
+  margin-bottom: 20px;
+}
+
+.task-status-block .section-title {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.task-status-block .section-title .title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.task-status-block .status-cards-wrapper {
+  background-color: #f8f9fc;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1200px) {
+  .task-status-block .status-cards {
+    flex-direction: column;
+  }
+}
+
+.terminal-badge {
+  font-size: 12px;
+  color: #909399;
+  background-color: #f0f2f5;
+  padding: 2px 8px;
+  border-radius: 4px;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.terminal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #303133;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 70%;
+}
+
+/* Task Progress Container and Steps */
+.task-progress-container {
+  margin-top: 15px;
+  width: 100%;
+  overflow: visible;
+  position: relative;
+  height: 60px; /* 为指示器提供足够高度 */
+}
+
+.progress-steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 8px; /* 确保有足够空间显示圆点 */
+}
+
+.progress-steps:before {
+  content: '';
+  position: absolute;
+  top: 17px; /* 调整连接线的位置 */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #ebeef5;
+  z-index: 1;
+}
+
+.progress-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.step-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #f5f7fa;
+  border: 2px solid #e4e7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  z-index: 3; /* 确保在线上方 */
+}
+
+.step-label {
+  font-size: 12px;
+  color: #909399;
+  text-align: center;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* Active status */
+.progress-step.active .step-indicator {
+  background-color: #409eff;
+  border-color: #409eff;
+  box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.15);
+}
+
+.progress-step.active .step-label {
+  color: #409eff;
+  font-weight: 500;
+}
+
+/* Completed status */
+.progress-step.completed .step-indicator {
+  background-color: #67c23a;
+  border-color: #67c23a;
+}
+
+.progress-step.completed .step-label {
+  color: #67c23a;
+}
+
+/* 改进的客资数据部分 */
+.client-data-section {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  color: #303133;
+}
+
+.data-count {
+  font-size: 14px;
+  color: #909399;
+}
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.chart-container {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.chart-container h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #606266;
+}
+
+.pie-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+.bar-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.bar-label {
+  width: 80px;
+  font-size: 14px;
+  color: #606266;
+}
+
+.bar-value {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 40px;
+}
+
+/* 客资数据表格改进 */
+.client-data-table {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+.client-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.client-data-table th {
+  background-color: #f5f7fa;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: #606266;
+  font-size: 14px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.client-data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #ebeef5;
+  font-size: 14px;
+  color: #606266;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background-color: #f0f2f5;
+}
+
+.content-cell, .reply-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-btn {
+  background-color: #ecf5ff;
+  color: #409eff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.view-btn:hover {
+  background-color: #d9ecff;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.pagination button {
+  background-color: #f5f7fa;
+  border: 1px solid #dcdfe6;
+  color: #606266;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pagination button:hover:not(:disabled) {
+  color: #409eff;
+  border-color: #c6e2ff;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  color: #c0c4cc;
+}
+
+/* 无数据提示 */
+.no-data-message {
+  background-color: white;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.no-data-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c0c4cc'%3E%3Cpath d='M4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H16L12,22L8,18H4A2,2 0 0,1 2,16V4A2,2 0 0,1 4,2M4,4V16H8.83L12,19.17L15.17,16H20V4H4M6,7H18V9H6V7M6,11H16V13H6V11Z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 对话框样式 */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.dialog-container {
+  background-color: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.dialog-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #303133;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #909399;
+  cursor: pointer;
+}
+
+.dialog-body {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid #f0f2f5;
+  gap: 10px;
+}
+
+/* 凭证样式 */
+.credentials-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.credentials-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.credentials-item strong {
+  color: #606266;
+  font-size: 14px;
+}
+
+.topic-value {
+  background-color: #f5f7fa;
+  padding: 10px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* 设置表单 */
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-item label {
+  font-size: 14px;
+  color: #606266;
+}
+
+.form-item input, .form-item textarea {
+  padding: 10px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.form-item input:focus, .form-item textarea:focus {
+  outline: none;
+  border-color: #409eff;
+}
+
+/* 详情对话框 */
+.client-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.client-header {
+  display: flex;
+  gap: 16px;
+}
+
+.client-avatar {
+  flex-shrink: 0;
+}
+
+.client-avatar img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #f0f2f5;
+}
+
+.client-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.client-info h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #303133;
+}
+
+.client-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.source-badge, .type-badge, .time-badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.source-badge {
+  background-color: #ecf5ff;
+  color: #409eff;
+}
+
+.type-badge {
+  background-color: #f0f9eb;
+  color: #67c23a;
+}
+
+.time-badge {
+  background-color: #f4f4f5;
+  color: #909399;
+}
+
+.client-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #606266;
+}
+
+.detail-value {
+  background-color: #f8f9fa;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 操作按钮组 */
+.action-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* URL参数结构化显示 */
+.structured-url-params {
+  margin: 0;
+  padding: 10px;
+  background-color: #2c3e50;
+  color: #e6e6e6;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.param-item {
+  display: flex;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.param-item:last-child {
+  border-bottom: none;
+}
+
+.param-name {
+  font-weight: bold;
+  color: #42b983;
+  width: 180px;
+  padding-right: 10px;
+  flex-shrink: 0;
+}
+
+.param-value {
+  flex: 1;
+  word-break: break-all;
+}
+
+.param-value pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.json-value {
+  color: #ffcc5c;
+}
+
+/* 快捷回复按钮 */
+.quick-reply-btn {
+  background-color: #f4f4f5;
+  color: #606266;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.quick-reply-btn:hover {
+  background-color: #e9e9eb;
+}
+
+/* 工具栏 */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  gap: 10px;
+}
+
+.status-label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #606266;
+}
+
+.status-badge {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-connected {
+  background-color: #67c23a;
+}
+
+.status-disconnected {
+  background-color: #f56c6c;
+}
+
+/* 添加新的高级控制区 */
+.advanced-controls {
+  background-color: #f9f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #ebeef5;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  color: #606266;
+}
+
+.section-divider:before,
+.section-divider:after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dcdfe6;
+}
+
+.section-divider span {
+  padding: 0 16px;
+  font-weight: 500;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+  
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .content-cell, .reply-cell {
+    max-width: 120px;
+  }
+  
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .dialog-container {
+    width: 95%;
+  }
+}
+
+/* 主题切换 */
+.dark-theme {
+  --bg-color: #1a1a1a;
+  --card-bg: #2c2c2c;
+  --text-color: #e0e0e0;
+}
+
+.card-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* MQTT Dashboard Container */
+.mqtt-dashboard-container {
+  height: 100%;
+  padding: 20px;
+  background-color: #f8f8f8;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Hidden Debug Button (for the red circle) */
+.hidden-debug-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.debug-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 2px solid rgba(245, 108, 108, 0.6);
+  background-color: transparent;
+  position: relative;
+}
+
+/* 增加红书的样式 - 使用伪元素创建空心红书轮廓 */
+.debug-icon:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='rgba(245, 108, 108, 0.8)' stroke-width='1.5'%3E%3Cpath d='M15.5,4.5c-1.5-1.5-4-1.5-5.5,0c-1.5-1.5-4-1.5-5.5,0s-1.5,4,0,5.5l5.5,5.5l5.5-5.5C17,8.5,17,6,15.5,4.5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.8;
+}
+
+/* Terminal Topics Group */
+.terminal-topics-group {
+  margin-bottom: 16px;
+  border: 1px solid #ebeef5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.terminal-name {
+  padding: 8px 12px;
+  background-color: #f5f7fa;
+  font-weight: 500;
+  color: #606266;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.topic-type {
+  font-weight: 500;
+  margin-right: 10px;
+  min-width: 120px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #f0f2f5;
+  color: #606266;
+  font-size: 12px;
+}
+
+.topics-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Icon styles for status - 确保图标样式独立于每个终端 */
+.status-card .icon-queued,
+.task-status-block .status-card .icon-queued {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e6a23c'%3E%3Cpath d='M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.status-card .icon-started,
+.task-status-block .status-card .icon-started {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23409eff'%3E%3Cpath d='M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M7,10L12,15L17,10H7Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.status-card .icon-running,
+.task-status-block .status-card .icon-running {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23409eff'%3E%3Cpath d='M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.status-card .icon-completed,
+.task-status-block .status-card .icon-completed {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2367c23a'%3E%3Cpath d='M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.status-card .icon-unknown,
+.task-status-block .status-card .icon-unknown {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23909399'%3E%3Cpath d='M10,19H13V22H10V19M12,2A6,6 0 0,1 18,8C18,10.97 15.84,11.44 15.12,14H11.88C11.16,11.44 9,10.97 9,8A6,6 0 0,1 15,2H12Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* 抖音数据监测结果样式 */
+.tracking-data-section {
+  background-color: #f9f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #303133;
+}
+
+.user-info-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.user-info-header {
+  background-color: #f5f7fa;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #303133;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.user-info-content {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.user-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #909399;
+}
+
+.info-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: #303133;
+}
+
+.data-stats-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .data-stats-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.stats-header {
+  background-color: #f5f7fa;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #303133;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.chart-container {
+  padding: 16px;
+  height: 300px;
+}
+
+.other-data-section {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.raw-data-section {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+
+.raw-data-container {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.data-table-container {
+  margin-top: 10px;
+}
+
+/* 美化抖音风格 */
+.douyin-primary {
+  background-color: #fe2c55;
+  color: white;
+}
+
+.douyin-secondary {
+  background-color: #161823;
+  color: white;
+}
+
+.douyin-gradient {
+  background: linear-gradient(to right, #fe2c55, #fa7b26);
+  color: white;
+}
+
+/* TaskStatusBlock组件中的任务状态消息字段映射 - 确保独立性 */
+.task-status-block .status-card .status-message {
+  font-size: 14px;
+  color: #606266;
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 处理任务进度指示器 - 确保每个终端的进度独立 */
+.task-status-block .status-card .task-progress-container {
+  margin-top: 15px;
+}
+
+.task-status-block .status-card .progress-steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.task-status-block .status-card .progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.task-status-block .status-card .progress-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: -50%;
+  width: 100%;
+  height: 2px;
+  background-color: #EBEEF5;
+  z-index: 0;
+}
+
+.task-status-block .status-card .progress-step.completed:not(:last-child)::after {
+  background-color: #67C23A;
+}
+
+.task-status-block .status-card .step-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #EBEEF5;
+  margin-bottom: 8px;
+  z-index: 1;
+  border: 2px solid #EBEEF5;
+}
+
+.task-status-block .status-card .progress-step.active .step-indicator {
+  background-color: #409EFF;
+  border-color: #409EFF;
+}
+
+.task-status-block .status-card .progress-step.completed .step-indicator {
+  background-color: #67C23A;
+  border-color: #67C23A;
+}
+
+.task-status-block .status-card .step-label {
+  font-size: 12px;
+  color: #909399;
+}
+
+.task-status-block .status-card .progress-step.active .step-label {
+  color: #409EFF;
+  font-weight: 500;
+}
+
+.task-status-block .status-card .progress-step.completed .step-label {
+  color: #67C23A;
+  font-weight: 500;
+} 
